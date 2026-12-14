@@ -7,6 +7,7 @@ import '../../models/company_signupmodel.dart';
 import '../../widgets/custom_snackbar.dart';
 import '../../widgets/legal_widgets.dart';
 import '../CompanyTransport/complete_company_profile.dart';
+import '../../utils/platform_features.dart';
 import 'login.dart';
 
 // ─── Constants ─────────────────────────────────────────────────────────────
@@ -105,6 +106,7 @@ class _SignupState extends State<Signup> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    if (!businessRegistrationAvailable) return const LoginScreen();
     return Scaffold(
       backgroundColor: Colors.white,
       body: FadeTransition(

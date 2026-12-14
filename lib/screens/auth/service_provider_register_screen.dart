@@ -6,6 +6,7 @@ import '../../theme/design_system.dart';
 import '../../widgets/custom_snackbar.dart';
 import '../../widgets/legal_widgets.dart';
 import '../CompanyServiceProvider/complete_profile_screen.dart';
+import '../../utils/platform_features.dart';
 import 'login.dart';
 
 /// Service Provider (Business) account registration.
@@ -93,6 +94,7 @@ class _ServiceProviderRegisterScreenState
 
   @override
   Widget build(BuildContext context) {
+    if (!businessRegistrationAvailable) return const LoginScreen();
     return Scaffold(
       backgroundColor: AppPalette.bg,
       body: CustomScrollView(

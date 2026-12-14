@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart'
+    show kIsWeb, defaultTargetPlatform, TargetPlatform;
 
 /// Whether the app may sell paid plans and capacity charges (Razorpay).
 ///
@@ -9,3 +10,11 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 /// They stay on Android and the web; iOS shows the user's limits but never
 /// offers a purchase.
 bool get paidPlansAvailable => kIsWeb || !Platform.isIOS;
+
+/// Business signup is unavailable on iOS (App Review guideline 3.1.1).
+/// Existing company and business accounts can still sign in.
+bool get businessRegistrationAvailable =>
+    kIsWeb || defaultTargetPlatform != TargetPlatform.iOS;
+
+bool canRegisterRole(String role) =>
+    businessRegistrationAvailable || role == 'professional';
