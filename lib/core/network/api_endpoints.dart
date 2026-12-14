@@ -99,6 +99,9 @@ class _ReferralProgramEndpoints {
   // GET  /referral-program/my-code
   String get myCode => '/referral-program/my-code';
 
+  // POST /referral-program/my-code/shared  { channel }  → referral tracking
+  String get codeShared => '/referral-program/my-code/shared';
+
   // GET  /referral-program/my-referrals  → { code, summary, partners[] }
   String get myReferrals => '/referral-program/my-referrals';
 

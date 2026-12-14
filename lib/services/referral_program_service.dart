@@ -19,6 +19,16 @@ class ReferralProgramService {
     return data is Map ? Map<String, dynamic>.from(data) : <String, dynamic>{};
   }
 
+  /// Best-effort: lets admins see how often the QR / link is shared. Never throws.
+  Future<void> recordShare({String channel = 'share_sheet'}) async {
+    try {
+      await ApiClient.instance.post<dynamic>(
+        ApiEndpoints.referralProgram.codeShared,
+        data: {'channel': channel},
+      );
+    } catch (_) {}
+  }
+
   Future<MyReferrals> getMyReferrals() async {
     final data = await _get(ApiEndpoints.referralProgram.myReferrals, 'Failed to load referrals');
     return MyReferrals.fromJson(Map<String, dynamic>.from(data as Map));
