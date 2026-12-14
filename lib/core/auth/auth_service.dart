@@ -8,7 +8,6 @@ import '../network/api_exception.dart';
 import '../storage/secure_session_manager.dart';
 import '../../services/push_notification_service.dart';
 import '../../utils/app_logger.dart';
-import '../../utils/platform_features.dart';
 
 /// Centralized authentication service.
 ///
@@ -209,9 +208,6 @@ class AuthService extends GetxService {
     String? identityNumber,
     String? professionalType,
   }) async {
-    if (!canRegisterRole(role)) {
-      throw UnsupportedError('Business registration is unavailable on iOS.');
-    }
     isLoading.value = true;
     try {
       final body = <String, dynamic>{

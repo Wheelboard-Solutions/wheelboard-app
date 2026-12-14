@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 
 import '../../widgets/language_selection_bottom_sheet.dart';
 import '../../core/localization/localization_service.dart';
-import '../../utils/platform_features.dart';
 import 'login.dart';
 import 'company_signup.dart';
 import 'professional_signup.dart';
@@ -437,28 +436,26 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     transition: Transition.rightToLeft,
                   ),
                 ),
-                if (businessRegistrationAvailable) ...[
-                  const SizedBox(height: 14),
-                  _RoleCard(
-                    icon: Icons.local_shipping_rounded,
-                    title: 'Transport Company'.tr,
-                    subtitle: 'Fleet Owner & Logistics'.tr,
-                    onTap: () => Get.to(
-                      () => Signup(initialCategory: 'Transport'),
-                      transition: Transition.rightToLeft,
-                    ),
+                const SizedBox(height: 14),
+                _RoleCard(
+                  icon: Icons.local_shipping_rounded,
+                  title: 'Transport Company'.tr,
+                  subtitle: 'Fleet Owner & Logistics'.tr,
+                  onTap: () => Get.to(
+                    () => Signup(initialCategory: 'Transport'),
+                    transition: Transition.rightToLeft,
                   ),
-                  const SizedBox(height: 14),
-                  _RoleCard(
-                    icon: Icons.store_mall_directory_rounded,
-                    title: 'Service Provider'.tr,
-                    subtitle: 'Vehicle Repair & Maintenance'.tr,
-                    onTap: () => Get.to(
-                      () => const ServiceProviderRegisterScreen(),
-                      transition: Transition.rightToLeft,
-                    ),
+                ),
+                const SizedBox(height: 14),
+                _RoleCard(
+                  icon: Icons.store_mall_directory_rounded,
+                  title: 'Service Provider'.tr,
+                  subtitle: 'Vehicle Repair & Maintenance'.tr,
+                  onTap: () => Get.to(
+                    () => const ServiceProviderRegisterScreen(),
+                    transition: Transition.rightToLeft,
                   ),
-                ],
+                ),
 
                 const SizedBox(height: 32),
 
