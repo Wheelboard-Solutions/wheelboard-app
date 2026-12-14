@@ -80,9 +80,12 @@ class _PartnerQrCardState extends State<PartnerQrCard> {
             style: GoogleFonts.poppins(fontSize: 12, color: AppPalette.textGrey)),
           const SizedBox(height: 10),
           OutlinedButton.icon(
-            onPressed: () => ShareService.shareGeneric(
-              title: 'Join me on WheelBoard',
-              content: 'List your garage on WheelBoard and get service jobs. Sign up: $link'),
+            onPressed: () {
+              ReferralProgramService().recordShare();
+              ShareService.shareGeneric(
+                title: 'Join me on WheelBoard',
+                content: 'List your garage on WheelBoard and get service jobs. Sign up: $link');
+            },
             icon: const Icon(Iconsax.share, size: 16),
             label: Text('Share link', style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600)),
             style: OutlinedButton.styleFrom(foregroundColor: AppPalette.primary,
