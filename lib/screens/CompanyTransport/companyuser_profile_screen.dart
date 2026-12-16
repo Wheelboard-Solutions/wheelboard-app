@@ -1,3 +1,4 @@
+import 'fleet_report_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -75,6 +76,8 @@ class CompanyProfileScreen extends StatelessWidget {
                   _buildStatsRow(dashCtrl),
                   const SizedBox(height: 16),
                   _buildKycBanner(profile),
+                  const FleetReportTile(),
+                  const SizedBox(height: 12),
                   _buildPersonalDetails(context, profile),
                   const SizedBox(height: 12),
                   _buildContactInfo(profile),
